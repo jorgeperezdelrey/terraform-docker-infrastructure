@@ -2,6 +2,8 @@
 
 Este proyecto funciona en tu propio PC. No tienes que registrar ninguna tarjeta, contratar un servidor ni iniciar sesión en un proveedor de nube. Docker Desktop es [gratuito para uso personal](https://docs.docker.com/subscription-billing/desktop-license/). La primera instalación en otro equipo necesita Internet para descargar software e imágenes públicas.
 
+[Diagrama de red](docs/architecture.svg) · [Ver las ejecuciones en Ubuntu](https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure/actions/workflows/verify.yml) · [Informe de Windows](docs/test-run.txt)
+
 ## 1. Prepara la demo
 
 Instala [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) con contenedores Linux, [Terraform 1.9 o posterior](https://developer.hashicorp.com/terraform/install), [PowerShell 7.3 o posterior](https://github.com/PowerShell/PowerShell/releases) y [Node.js 22 o posterior](https://nodejs.org/) para las pruebas. Comprueba que `pwsh`, `terraform`, `docker` y `node` funcionan en tu terminal.
@@ -36,12 +38,16 @@ Tras reiniciar Windows, pulsa **Iniciar.cmd**. No hace falta que Docker esté pe
 
 **Prueba de persistencia.** Crea una tarea, para la demo, vuelve a iniciarla y comprueba que sigue allí. El volumen de PostgreSQL mantiene los datos entre arranques.
 
-## 4. Conserva y comparte el proyecto correctamente
+## 4. Qué comprobó la primera ejecución en Linux
+
+Los cinco planes simulados pasaron en Windows. En Ubuntu, Terraform se detuvo al comprobar el proveedor Docker. Añadí la suma de comprobación del paquete de Linux sin cambiar de versión ni desactivar la verificación. El [análisis del fallo](docs/linux-provider-lock.md) enlaza el registro, la corrección y la repetición de la prueba.
+
+En cada ejecución de integración, GitHub crea un entorno temporal, comprueba los cinco planes y ejecuta siete pruebas sobre los contenedores. Además, compara las 12 tareas de ejemplo antes y después de reiniciar todos los servicios.
+
+## 5. Conserva y comparte el proyecto correctamente
 
 - Mantén la carpeta original, incluidos `.local` y `infra/terraform.tfstate`. El estado indica qué recursos administra Terraform. Las contraseñas aleatorias se guardan en archivos privados de esta copia y se montan en modo de solo lectura.
 - Para compartir el proyecto usa el enlace al repositorio. Excluye contraseñas, estados, planes, datos de PostgreSQL, rutas personales y programas instalados.
 - No ejecutes una segunda copia en el mismo motor. Los nombres y el puerto son fijos. No borres el volumen ni uses `docker system prune` para parar la aplicación.
 - Los datos son ficticios. La demo no tiene cuentas de usuario, así que evita guardar datos privados o abrirla a Internet.
 - Para reconstruir tras editar código, ejecuta `pwsh -NoProfile -File ./lab.ps1 -Action Rebuild` desde la carpeta del proyecto. No se repite el SQL inicial de un volumen existente.
-
-

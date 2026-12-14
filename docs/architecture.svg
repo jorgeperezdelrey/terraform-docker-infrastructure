@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="336" viewBox="0 0 568 336" fill="none">
+  <title>Task Manager • Docker networks</title>
+  <desc>Nginx routes requests to React and the Node.js API. Only the API also joins the internal PostgreSQL and Redis network.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#aed4c5" opacity=".14"/></pattern>
+    <linearGradient id="tint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1b2b26"/><stop offset="1" stop-color="#10181b"/></linearGradient>
+  </defs>
+  <rect width="568" height="336" rx="18" fill="url(#tint)"/>
+  <rect width="568" height="336" rx="18" fill="url(#grid)"/>
+  <rect x="14" y="14" width="540" height="160" rx="14" stroke="#698973" stroke-dasharray="5 5"/>
+  <rect x="14" y="183" width="540" height="139" rx="14" stroke="#60849a" stroke-dasharray="5 5"/>
+  <g font-family="Consolas,monospace" font-size="17">
+    <text x="32" y="43" fill="#c6f796">tfboard-web</text>
+    <text x="32" y="211" fill="#9ad7ff">tfboard-data</text>
+    <text x="533" y="211" fill="#9ad7ff" text-anchor="end">internal</text>
+    <text x="284" y="43" text-anchor="middle" fill="#d2dfdb">127.0.0.1:18088</text>
+  </g>
+  <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M284 52v19m-76 25h-42m14-6-7 6 7 6m104 19v33m-6-11 6 7 6-7" stroke="#baff70"/>
+    <path d="M284 204v14q0 11-11 11H143q-11 0-11 11v9m152-31q0 11 11 11h130q11 0 11 11v9" stroke="#92cdff"/>
+    <circle cx="284" cy="228" r="3" fill="#92cdff" stroke="#92cdff"/>
+  </g>
+  <g fill="#15261e" stroke="#a8e871" stroke-width="1.5">
+    <rect x="208" y="71" width="152" height="50" rx="11"/>
+    <rect x="38" y="71" width="128" height="50" rx="11"/>
+  </g>
+  <rect x="187" y="154" width="194" height="50" rx="11" fill="#beff59"/>
+  <g fill="#172532" stroke="#8ac4fa" stroke-width="1.5">
+    <rect x="37" y="249" width="190" height="50" rx="11"/>
+    <rect x="341" y="249" width="190" height="50" rx="11"/>
+  </g>
+  <g fill="#f3fff6" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600">
+    <text x="102" y="103">React</text><text x="284" y="103">Nginx</text>
+    <text x="284" y="186" fill="#102014">Node.js API</text>
+    <text x="132" y="281">PostgreSQL</text><text x="436" y="281">Redis</text>
+  </g>
+  <g font-family="Consolas,monospace" font-size="16" fill="#bcdbbd">
+    <text x="182" y="84">/</text><text x="299" y="143">/api/</text>
+  </g>
+</svg>
