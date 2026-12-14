@@ -98,11 +98,7 @@ if ($Action -ne 'Validate') {
         exit 0
     }
 }
-$portable = Join-Path $PSScriptRoot '../../work/local-docker-lab/terraform.exe'
-if ($IsWindows -and (Test-Path -LiteralPath $portable)) {
-    if ((Get-FileHash -LiteralPath $portable).Hash -ne '5B4EA21CC8A98D83ADFD9BE7780CAC58CBE51F7F3B0B07C5D1667B2EB6014F0C') { throw 'Terraform checksum mismatch.' }
-    $tf = (Resolve-Path $portable).Path
-} else { $tf = (Get-Command terraform -CommandType Application | Select-Object -First 1).Source }
+$tf = (Get-Command terraform -CommandType Application | Select-Object -First 1).Source
 if (!(Test-Path -LiteralPath 'infra/.terraform/providers')) {
     Invoke-TerraformLocal init -backend=false -input=false -no-color -lockfile=readonly
 }
