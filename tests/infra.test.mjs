@@ -10,7 +10,7 @@ const items = JSON.parse(command('inspect','--type=container',...names.map(n=>'t
 const byName = Object.fromEntries(items.map(c=>[c.Name.slice('/tfboard-'.length), c]));
 const state = readFileSync(new URL('../infra/terraform.tfstate',import.meta.url), 'utf8');
 
-test('five healthy services and exactly one loopback port',()=>{
+test('five healthy application containers and one loopback port for the app',()=>{
   let count = 0;
   for (const c of items) {
     assert.equal(c.Config.Labels['lab.stack'], 'tfboard');
@@ -28,12 +28,12 @@ test('five healthy services and exactly one loopback port',()=>{
   assert.equal(count,1);
 });
 
-test('only the API connects both bridges, and the data bridge is internal',()=>{
+test('only the API connects the web and data bridges, and the data bridge is internal',()=>{
   const networks = JSON.parse(command('network','inspect','tfboard-data','tfboard-web'));
   const members = network => Object.values(network.Containers).map(c=>c.Name).sort();
   assert.equal(networks[0].Internal,true);
   assert.deepEqual(members(networks[0]),['tfboard-api','tfboard-cache','tfboard-database']);
-  assert.deepEqual(members(networks[1]),['tfboard-api','tfboard-frontend','tfboard-gateway']);
+  assert.deepEqual(members(networks[1]),['tfboard-api','tfboard-frontend','tfboard-gateway','tfboard-probe']);
   for (const name of names) {
     const expected = name==='api' ? 2 : 1;
     assert.equal(Object.keys(byName[name].NetworkSettings.Networks).length, expected);

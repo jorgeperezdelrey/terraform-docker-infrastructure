@@ -29,11 +29,11 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Check formatting, validate and test five plans with a mock provider
+      - name: Check formatting, validate and test network boundaries with a mock provider
         run: pwsh -NoProfile -File ./lab.ps1 -Action Validate
-      - name: Deploy five containers on the runner
+      - name: Deploy the board and monitoring stack on the runner
         run: pwsh -NoProfile -File ./lab.ps1 -Action Up
-      - name: Check the second plan and run seven live integration tests
+      - name: Check the second plan, board, Prometheus rules and Grafana queries
         run: pwsh -NoProfile -File ./lab.ps1 -Action Test
       - name: Compare all 12 sample tasks across a full stop and restart
         shell: bash

@@ -1,0 +1,67 @@
+# promtool evaluates these virtual samples without writing them to Prometheus.
+rule_files:
+  - /etc/prometheus/alerts.yml
+evaluation_interval: 5s
+tests:
+  - name: The API fails. Its dependencies become unknown. Only the API alerts.
+    interval: 5s
+    input_series:
+      - series: 'tfboard_service_status{service="api"}'
+        values: '1 0 0 0 0 1'
+      - series: 'tfboard_service_status{service="postgres"}'
+        values: '1 -1 -1 -1 -1 1'
+      - series: 'tfboard_service_status{service="redis"}'
+        values: '1 -1 -1 -1 -1 1'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: ServicioCaido
+        exp_alerts: []
+      - eval_time: 20s
+        alertname: ServicioCaido
+        exp_alerts:
+          - exp_labels: {service: api, severity: critical}
+            exp_annotations:
+              summary: "Falla el servicio api."
+      - eval_time: 25s
+        alertname: ServicioCaido
+        exp_alerts: []
+  - name: The probe, dashboard and board fail then recover.
+    interval: 5s
+    input_series:
+      - series: 'up{job="tfboard"}'
+        values: '0x6 1'
+      - series: 'up{job="grafana"}'
+        values: '0x6 1'
+      - series: 'tfboard_probe_success{probe="board"}'
+        values: '0x6 1'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: SinSonda
+        exp_alerts:
+          - exp_labels: {job: tfboard, severity: critical}
+            exp_annotations:
+              summary: "Prometheus no puede consultar la sonda."
+      - eval_time: 15s
+        alertname: TableroInaccesible
+        exp_alerts:
+          - exp_labels: {probe: board, severity: warning}
+            exp_annotations:
+              summary: "El tablero no responde correctamente a través de Nginx."
+      - eval_time: 25s
+        alertname: GrafanaInaccesible
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: GrafanaInaccesible
+        exp_alerts:
+          - exp_labels: {job: grafana, severity: warning}
+            exp_annotations:
+              summary: "Grafana no responde a Prometheus."
+      - eval_time: 35s
+        alertname: SinSonda
+        exp_alerts: []
+      - eval_time: 35s
+        alertname: TableroInaccesible
+        exp_alerts: []
+      - eval_time: 35s
+        alertname: GrafanaInaccesible
+        exp_alerts: []

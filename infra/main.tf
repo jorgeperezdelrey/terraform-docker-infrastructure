@@ -2,11 +2,14 @@
 # and paths to the secret files cross the Terraform boundary.
 variable "images" {
   type = object({
-    gateway  = string
-    frontend = string
-    api      = string
-    database = string
-    cache    = string
+    gateway    = string
+    frontend   = string
+    api        = string
+    database   = string
+    cache      = string
+    probe      = string
+    prometheus = string
+    grafana    = string
   })
   validation {
     condition     = alltrue([for id in values(var.images) : can(regex("^sha256:[a-f0-9]{64}$", id))])

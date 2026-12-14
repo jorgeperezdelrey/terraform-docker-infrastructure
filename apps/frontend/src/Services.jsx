@@ -68,7 +68,12 @@ export default function Services({health, checkedAt, refresh}) {
           </div>
         </div>
       </div>
-      <p>Solo Nginx publica un puerto en tu equipo. La API pertenece a ambas redes y es el único servicio web con acceso a los datos.</p>
+      <p>Nginx es la entrada al tablero. Solo la API conecta la red web con la red interna de datos.</p>
+      <div className="net-monitor">
+        <div><Icon name="service" size={18}/><strong>Monitorización local</strong><span>Sondeos cada 5 s</span></div>
+        <a href="http://127.0.0.1:13000/d/tfboard/task-manager-salud-de-los-servicios" target="_blank" rel="noopener noreferrer">Panel de Grafana <span aria-hidden="true">↗</span></a>
+        <a href="http://127.0.0.1:19090/alerts" target="_blank" rel="noopener noreferrer">Alertas de Prometheus <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
     <div className="services">
       {services.map(([key, name, role, icon, check]) => {
@@ -83,6 +88,6 @@ export default function Services({health, checkedAt, refresh}) {
         </div>;
       })}
     </div>
-    <p className="note">Comprobaciones cada 30 segundos. Si la API falla, el estado de PostgreSQL y Redis queda sin verificar.</p>
+    <p className="note">Esta vista se actualiza cada 30 segundos. Si la API falla, el estado de PostgreSQL y Redis queda sin verificar.</p>
   </>;
 }

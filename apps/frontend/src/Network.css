@@ -28,6 +28,14 @@
 .net-data .net-stack:before {border-color:#75cdb7;border-bottom:0;border-radius:7px 0 0}
 .net-data .net-stack:after {content:"";position:absolute;right:100%;top:calc(75% + 2px);height:2px;width:25px;background:#75cdb7}
 .network p {margin:0;color:#c0cce2;font-size:13px}
+.net-monitor,.net-monitor>div {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.net-monitor {margin-top:16px;padding-top:14px;border-top:1px solid #394764;font-size:13px}
+.net-monitor>div {margin-right:auto}
+.net-monitor>div span {color:#b1bfde}
+.net-monitor svg {color:#75cdb7}
+.net-monitor a {border:1px solid #50668e;border-radius:8px;color:#eff4ff;padding:8px 11px;text-decoration:none}
+.net-monitor a:hover,.net-monitor a:focus-visible {border-color:#75cdb7;background:#243553}
+.net-monitor a span {color:#90e3d6;margin-left:4px}
 .network+.services {margin-top:18px}
 .network+.services .service-row {padding:13px 22px}
 @media (max-width:1060px) {

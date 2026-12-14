@@ -1,0 +1,31 @@
+groups:
+  - name: tfboard
+    rules:
+      - alert: ServicioCaido
+        expr: tfboard_service_status == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Falla el servicio {{ $labels.service }}."
+      - alert: SinSonda
+        expr: up{job="tfboard"} == 0 or absent(up{job="tfboard"})
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus no puede consultar la sonda."
+      - alert: TableroInaccesible
+        expr: tfboard_probe_success{probe="board"} == 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "El tablero no responde correctamente a través de Nginx."
+      - alert: GrafanaInaccesible
+        expr: up{job="grafana"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Grafana no responde a Prometheus."

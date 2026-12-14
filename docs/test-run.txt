@@ -1,9 +1,13 @@
-Terraform + Docker | Task Manager
+Terraform + Docker | Task Manager with Prometheus and Grafana
 14 December 2026 | Local validation on Windows 11 | Docker Desktop, Linux engine
-Docker Engine 29.2.1
+Docker Engine 29.2.1 | PowerShell 7.7.0 | Node.js v24.24.0
 Terraform 1.17.3 | kreuzwerker/docker 4.7.0
-Node.js test runner v24.24.0
+Prometheus 3.13.7 | Grafana 13.3.3
 
+Repeated launch (Iniciar.cmd)
+No changes. Your infrastructure matches the configuration.
+
+Verification (Comprobar.cmd)
 Success! The configuration is valid.
 
 tests\boundaries.tftest.hcl... in progress
@@ -12,28 +16,39 @@ tests\boundaries.tftest.hcl... in progress
   run "secret_delivery"... pass
   run "reject_remote_engine"... pass
   run "reject_mutable_tag"... pass
+  run "telemetry_isolation"... pass
+  run "loopback_dashboards"... pass
 tests\boundaries.tftest.hcl... tearing down
 tests\boundaries.tftest.hcl... pass
 
-Success! 5 passed, 0 failed.
+Success! 7 passed, 0 failed.
 No changes. Your infrastructure matches the configuration.
-✔ the proxy, frontend and dependencies respond (106.0952ms)
-✔ rejects invalid data before writing (64.6713ms)
-✔ create, retry, read from Redis, change state and delete through Nginx (197.6744ms)
-✔ five healthy services and exactly one loopback port (3.7045ms)
-✔ only the API connects both bridges, and the data bridge is internal (153.9701ms)
-✔ state and container environments exclude both database passwords (2.0234ms)
-✔ the application database role has no administrative attributes (240.873ms)
-ℹ tests 7
+✔ the proxy, frontend and dependencies respond (159.2628ms)
+✔ rejects invalid data before writing (70.6434ms)
+✔ create, retry, read from Redis, change state and delete through Nginx (281.7108ms)
+✔ five healthy application containers and one loopback port for the app (3.3215ms)
+✔ only the API connects the web and data bridges, and the data bridge is internal (228.6428ms)
+✔ state and container environments exclude both database passwords (2.497ms)
+✔ the application database role has no administrative attributes (397.8206ms)
+✔ monitoring stays off the data bridge, with two loopback ports and no Docker socket (537.9068ms)
+✔ three scrape targets report up, with five app statuses and four successful probes (186.7482ms)
+✔ all four local alert rules evaluate without errors (13.6879ms)
+✔ promtool simulates failures, unknown dependencies, delays and recovery in isolation (458.9537ms)
+✔ the deployed service map links to the provisioned dashboard and local alerts (66.5973ms)
+✔ Grafana provisions a read-only dashboard and every PromQL expression returns data through it (179.3474ms)
+ℹ tests 13
 ℹ suites 0
-ℹ pass 7
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 778.9506
+ℹ duration_ms 1619.1629
 Task Manager listo en http://127.0.0.1:18088
 Servicios y redes: http://127.0.0.1:18088/#servicios
+Grafana: http://127.0.0.1:13000/d/tfboard/task-manager-salud-de-los-servicios
+Prometheus: http://127.0.0.1:19090/targets
 
-Separate stop/start check (Parar.cmd, Iniciar.cmd)
-PASS: All board fields match across a full container stop/start.
+Upgrade check
+All 12 task records matched the pre-upgrade snapshot after the integration tests.
+Only the frontend changed among the original five containers. The two data services, API and gateway kept their original IDs.
