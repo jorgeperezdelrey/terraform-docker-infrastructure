@@ -1,8 +1,8 @@
 # Terraform Docker Infrastructure
 
-[![Terraform and Docker CI](https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure/actions/workflows/verify.yml) · [Guía en español](GUIA.md) · [Windows test report](docs/test-run.txt) · [Troubleshooting a Linux build](docs/linux-provider-lock.md)
+[![Terraform and Docker CI](https://github.com/jorgeperezdelrey/terraform-docker-infrastructure/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/jorgeperezdelrey/terraform-docker-infrastructure/actions/workflows/verify.yml) · [Guía en español](GUIA.md) · [Windows test report](docs/test-run.txt) · [Troubleshooting a Linux build](docs/linux-provider-lock.md)
 
-**Can I tell a failed service from a failed health check?** I built a local observability lab around my [Docker Compose task board](https://github.com/jorgemusin2005-droid/docker-compose-task-manager). Terraform deploys the application and its monitors on one Docker engine. Prometheus evaluates four alerts. Grafana loads a dashboard automatically.
+**Can I tell a failed service from a failed health check?** I built a local observability lab around my [Docker Compose task board](https://github.com/jorgeperezdelrey/docker-compose-task-manager). Terraform deploys the application and its monitors on one Docker engine. Prometheus evaluates four alerts. Grafana loads a dashboard automatically.
 
 ![Grafana shows a single failed frontend check during a deployment, followed by recovery. All five services are healthy again.](docs/grafana.png)
 
@@ -28,7 +28,7 @@ Use Terraform 1.x (1.9 or later), PowerShell 7.3+, Node.js 22+ and a local Linux
 For a fresh install, clone the repository. If the lab is already running, keep using the original directory so Terraform can find its state and local credentials.
 
 ```powershell
-git clone https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure.git
+git clone https://github.com/jorgeperezdelrey/terraform-docker-infrastructure.git
 cd terraform-docker-infrastructure
 ```
 
@@ -97,7 +97,7 @@ PostgreSQL and Redis status comes from the API's `SELECT 1` and `PING`. When the
 | Seven application tests cover task behaviour, Redis, resource permissions and private data services. | [HTTP tests](tests/board.test.mjs) · [Docker checks](tests/infra.test.mjs) |
 | Six monitoring tests cover the running stack, 19 dashboard queries, the React links and all alert rules. | [Monitoring tests](tests/monitoring.test.mjs) · [Isolated promtool cases](tests/rules.test.yml) |
 
-The [Windows run](docs/test-run.txt) passed all 20 tests. The next Terraform plan had zero changes and all 12 original task records matched after the upgrade. The [workflow](.github/workflows/verify.yml) also compares task contents across a stop and restart. The [previous Ubuntu run](https://github.com/jorgemusin2005-droid/terraform-docker-infrastructure/actions/runs/49365003154) covers the original application.
+The [Windows run](docs/test-run.txt) passed all 20 tests. The next Terraform plan had zero changes and all 12 original task records matched after the upgrade. The [workflow](.github/workflows/verify.yml) also compares task contents across a stop and restart. The [previous Ubuntu run](https://github.com/jorgeperezdelrey/terraform-docker-infrastructure/actions/runs/49365003154) covers the original application.
 
 ## What changed during testing
 
