@@ -1,0 +1,39 @@
+Terraform + Docker | Task Manager
+14 December 2026 | Local validation on Windows 11 | Docker Desktop, Linux engine
+Docker Engine 29.2.1
+Terraform 1.17.3 | kreuzwerker/docker 4.7.0
+Node.js test runner v24.24.0
+
+Success! The configuration is valid.
+
+tests\boundaries.tftest.hcl... in progress
+  run "single_local_entrypoint"... pass
+  run "private_data_plane"... pass
+  run "secret_delivery"... pass
+  run "reject_remote_engine"... pass
+  run "reject_mutable_tag"... pass
+tests\boundaries.tftest.hcl... tearing down
+tests\boundaries.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+No changes. Your infrastructure matches the configuration.
+✔ the proxy, frontend and dependencies respond (106.0952ms)
+✔ rejects invalid data before writing (64.6713ms)
+✔ create, retry, read from Redis, change state and delete through Nginx (197.6744ms)
+✔ five healthy services and exactly one loopback port (3.7045ms)
+✔ only the API connects both bridges, and the data bridge is internal (153.9701ms)
+✔ state and container environments exclude both database passwords (2.0234ms)
+✔ the application database role has no administrative attributes (240.873ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.9506
+Task Manager listo en http://127.0.0.1:18088
+Servicios y redes: http://127.0.0.1:18088/#servicios
+
+Separate stop/start check (Parar.cmd, Iniciar.cmd)
+PASS: All board fields match across a full container stop/start.
